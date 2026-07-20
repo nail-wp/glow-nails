@@ -27,6 +27,7 @@
             --font-heading: 'Cormorant Garamond', Georgia, serif;
             --font-body: 'Inter', -apple-system, sans-serif;
             --header-h: 64px;
+            --placeholder-bg: #E8E2DA;
         }
         html {
             scroll-behavior: smooth;
@@ -81,7 +82,6 @@
             align-items: center;
             gap: 8px;
         }
-        /* ─── NEW LOGO IMAGE STYLE ─── */
         .logo-img {
             height: 32px;
             width: auto;
@@ -293,14 +293,51 @@
         .masonry .item-card:active {
             transform: scale(0.98);
         }
+
+        /* ─── OPTIMIZED IMAGE CONTAINER ─── */
         .item-img-wrap {
             overflow: hidden;
-            background: #F0ECE6;
+            background: var(--placeholder-bg);
+            position: relative;
+            min-height: 120px;
         }
+        .item-img-wrap .img-placeholder {
+            position: absolute;
+            inset: 0;
+            background: var(--placeholder-bg);
+            transition: opacity 0.6s ease;
+            will-change: opacity;
+            /* subtle shimmer overlay */
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.0) 100%);
+            background-size: 200% 200%;
+            animation: shimmer 2.5s infinite;
+        }
+        .item-img-wrap .img-placeholder.hidden {
+            opacity: 0;
+            animation: none;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
         .item-img-wrap img {
             width: 100%;
             display: block;
+            opacity: 0;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity;
+            min-height: 120px;
+            background: var(--placeholder-bg);
         }
+        .item-img-wrap img.loaded {
+            opacity: 1;
+        }
+
         .item-body {
             padding: 10px 12px 12px;
         }
@@ -473,7 +510,7 @@
             font-size: 12px;
         }
 
-        /* ─── STICKY CTA (UPDATED: Centered, no phone text) ─── */
+        /* ─── STICKY CTA ─── */
         .sticky-cta {
             position: fixed;
             bottom: 0;
@@ -554,7 +591,6 @@
     <!-- ═══════ HEADER ═══════ -->
     <header class="header" id="mainHeader">
         <div class="header-brand">
-            <!-- ─── LOGO IMAGE PLACEHOLDER ─── -->
             <img src="img/logo2.png" alt="Glow Nails Logo" class="logo-img" />
             <h1 id="brandName">Glow Nails</h1>
         </div>
@@ -587,7 +623,6 @@
     <input type="radio" name="tab" id="tab2" class="tab-radio" />
     <div class="tabs-bar">
         <label for="tab1" class="tab-label" id="tabLabel1">✦ Nail Art</label>
-        <!-- UPDATED: "Eye Lashes" will be rendered by JS -->
         <label for="tab2" class="tab-label" id="tabLabel2">✦ Eye Lashes</label>
     </div>
 
@@ -627,7 +662,7 @@
         <p class="small-note" id="bookHours">Available 9AM – 8PM · Bole Medhanealem</p>
     </section>
 
-    <!-- ═══════ STICKY CTA (UPDATED: Phone link removed, centered) ═══════ -->
+    <!-- ═══════ STICKY CTA ═══════ -->
     <div class="sticky-cta">
         <a href="tel:+251912345678" class="cta-btn">
             <iconify-icon icon="lucide:phone"></iconify-icon> <span id="stickyBtnText">Book Now</span>
@@ -635,7 +670,7 @@
     </div>
 
     <!-- ════════════════════════════════════════════════ -->
-    <!-- JAVASCRIPT (EASY EDIT DATA + LOGIC)            -->
+    <!-- JAVASCRIPT (EASY EDIT DATA + OPTIMIZED LOADING) -->
     <!-- ════════════════════════════════════════════════ -->
     <script>
         (function() {
@@ -663,7 +698,9 @@
                     brows: 'Brows',
                     popular: 'Popular',
                     luxury: 'Luxury',
-                    trendy: 'Trendy'
+                    trendy: 'Trendy',
+                    gold: 'Gold',
+                    premium: 'Premium'
                 },
                 am: {
                     chrome: 'ክሮም',
@@ -682,21 +719,23 @@
                     brows: 'ብሮውስ',
                     popular: 'ታዋቂ',
                     luxury: 'የቅንጦት',
-                    trendy: 'ትሬንዲ'
+                    trendy: 'ትሬንዲ',
+                    gold: 'ወርቅ',
+                    premium: 'ፕሪሚየም'
                 }
             };
 
-            // ─── UI TRANSLATIONS (UPDATED) ───
+            // ─── UI TRANSLATIONS ───
             const UI = {
                 en: {
-                    brand: 'Glow Nails', // UPDATED
+                    brand: 'Glow Nails',
                     heroSub: '✦ Premium Studio',
                     heroTitle: 'Art on Nails.<br />Volume in Lashes.',
                     heroDesc: 'Tap any design to view full-screen. Download it instantly or call us to book.',
                     heroBtn1: 'View Gallery',
                     heroBtn2: 'Call to Book',
                     tab1: '✦ Nail Art',
-                    tab2: '✦ Eye Lashes', // UPDATED
+                    tab2: '✦ Eye Lashes',
                     dlText: 'Download',
                     callText: 'Book Now',
                     bookTitle: 'Ready to Transform?',
@@ -705,14 +744,14 @@
                     stickyBtn: 'Book Now'
                 },
                 am: {
-                    brand: 'ግሎው ኔልስ', // UPDATED
+                    brand: 'ግሎው ኔልስ',
                     heroSub: '✦ ፕሪሚየም ስቱዲዮ',
                     heroTitle: 'በጥፍር ላይ ጥበብ።<br />በላሽ ላይ ቮልዩም።',
                     heroDesc: 'ማንኛውንም ዲዛይን ሙሉ ስክሪን ለማየት ይንኩ። ወዲያው ያውርዱ ወይም ለመያዝ ይደውሉ።',
                     heroBtn1: 'ጋለሪ ይመልከቱ',
                     heroBtn2: 'ለመያዝ ይደውሉ',
                     tab1: '✦ የጥፍር ጥበብ',
-                    tab2: '✦ የዓይን ላሽ', // UPDATED
+                    tab2: '✦ የዓይን ላሽ',
                     dlText: 'አውርድ',
                     callText: 'ያሁኑ ይያዙ',
                     bookTitle: 'ለመለወጥ ዝግጁ ነዎት?',
@@ -724,6 +763,8 @@
 
             // ════════════════════════════════════════════
             // 📦 EASY EDIT: CATALOG DATA
+            // ─── Add / remove items here. Each item needs:
+            //     id, name {en, am}, desc {en, am}, tags [], price, img
             // ════════════════════════════════════════════
             const CATALOG_DATA = [{
                 id: 'nails',
@@ -772,7 +813,7 @@
                         desc: { en: 'Classic leopard and cheetah patterns.', am: 'የነብር እና የቺታ መልክ ያላቸው ህትመቶች' },
                         tags: ['trendy', 'matte'], price: 1350, img: 'img/nail/14.jpg' },
                     { id: 'n15', name: { en: 'Jelly Tint', am: 'ጄሊ ቀለም' },
-                        desc: { en: 'Translucent high-gloss glass effect.', am: 'ግልጽነት ያለው እና ከፍተኛ ብርሃን ያለው የग्ላስ ውጤት' },
+                        desc: { en: 'Translucent high-gloss glass effect.', am: 'ግልጽነት ያለው እና ከፍተኛ ብርሃን ያለው የግላስ ውጤት' },
                         tags: ['classic', 'trendy'], price: 1100, img: 'img/nail/15.jpg' },
                     { id: 'n16', name: { en: 'Tortoiseshell', am: 'ኤሊ ሼል' },
                         desc: { en: 'Rich amber and black layered pattern.', am: 'የአምበር እና ጥቁር ቀለሞች የተደራረበ ጥበብ' },
@@ -790,7 +831,6 @@
                         desc: { en: 'Heavy multi-dimensional sparkle.', am: 'ትላልቅ አንጸባራቂ ቅንጣቶች ያሉት የጌጥ ጥበብ' },
                         tags: ['foil', 'popular'], price: 1550, img: 'img/nail/20.jpg' }
                 ]
-
             }, {
                 id: 'lashes',
                 key: 'lashes',
@@ -835,16 +875,151 @@
                         desc: { en: 'Glossy, bundled spike extension style.', am: 'የረጠበ የሚመስል አንጸባራቂ እና ጥቅጥቅ ያለ ስታይል' },
                         tags: ['mega', 'trendy'], price: 1500, img: 'img/lash/13.jpg' }
                 ]
-
             }];
 
             // ─── GLOBALS ───
             let currentLang = 'en';
+            let observer = null;
             const lightbox = document.getElementById('lightbox');
             const lbImg = document.getElementById('lightboxImg');
             const lbName = document.getElementById('lightboxName');
             const lbPrice = document.getElementById('lightboxPrice');
             const lbDownload = document.getElementById('lightboxDownload');
+
+            // ─── HELPERS ───
+            function hashString(str) {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    const char = str.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return Math.abs(hash);
+            }
+
+            function getPlaceholderColor(path) {
+                const h = hashString(path);
+                const hues = [30, 35, 40, 25, 45, 20, 50, 55];
+                const hue = hues[h % hues.length];
+                const sat = 12 + (h % 8);
+                const lig = 78 + (h % 12);
+                return `hsl(${hue}, ${sat}%, ${lig}%)`;
+            }
+
+            // ─── OBSERVER: lazy load images ───
+            function setupLazyObserver() {
+                if (observer) observer.disconnect();
+                observer = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            const src = img.dataset.src;
+                            if (src && !img.src) {
+                                img.src = src;
+                            }
+                            // unobserve after loading
+                            if (img.src) observer.unobserve(img);
+                        }
+                    }
+                }, {
+                    rootMargin: '200px 0px',
+                    threshold: 0.01
+                });
+                return observer;
+            }
+
+            // ─── CREATE CARD (with optimized image loading) ───
+            function createCard(item, lang) {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.dataset.id = item.id;
+
+                // store data for lightbox
+                div.dataset.img = item.img;
+                div.dataset.nameEn = item.name.en;
+                div.dataset.nameAm = item.name.am;
+                div.dataset.descEn = item.desc.en;
+                div.dataset.descAm = item.desc.am;
+                div.dataset.price = item.price;
+                div.dataset.tags = JSON.stringify(item.tags);
+
+                const name = item.name[lang] || item.name.en;
+                const desc = item.desc[lang] || item.desc.en;
+                const tagLabels = TAG_LABELS[lang];
+                const tagHtml = item.tags.map(t => `<span class="item-tag">${tagLabels[t] || t}</span>`).join('');
+
+                // placeholder color
+                const bgColor = getPlaceholderColor(item.img);
+
+                div.innerHTML = `
+                    <div class="item-img-wrap" style="background:${bgColor};">
+                        <div class="img-placeholder" style="background:${bgColor};"></div>
+                        <img 
+                            data-src="${item.img}" 
+                            alt="${name}" 
+                            loading="lazy" 
+                            decoding="async"
+                            width="400"
+                            height="400"
+                        />
+                    </div>
+                    <div class="item-body">
+                        <h3>${name}</h3>
+                        <div class="desc">${desc}</div>
+                        <div>${tagHtml}</div>
+                        <div class="price">Br ${item.price}</div>
+                    </div>
+                `;
+
+                // Get the img element and set up load handler
+                const imgEl = div.querySelector('img');
+                const placeholder = div.querySelector('.img-placeholder');
+
+                // Actually load the image when it's near the viewport
+                if (observer) {
+                    observer.observe(imgEl);
+                } else {
+                    // fallback: load immediately if observer not ready
+                    imgEl.src = imgEl.dataset.src;
+                }
+
+                // When image loads, fade it in and hide placeholder
+                imgEl.addEventListener('load', function() {
+                    this.classList.add('loaded');
+                    if (placeholder) placeholder.classList.add('hidden');
+                });
+
+                // If image fails, still show something
+                imgEl.addEventListener('error', function() {
+                    this.classList.add('loaded');
+                    if (placeholder) placeholder.classList.add('hidden');
+                });
+
+                // If image is already loaded (cached), trigger load event
+                if (imgEl.complete) {
+                    imgEl.classList.add('loaded');
+                    if (placeholder) placeholder.classList.add('hidden');
+                }
+
+                // ─── Lightbox click ───
+                div.addEventListener('click', function(e) {
+                    const img = this.dataset.img;
+                    const name = lang === 'am' ? this.dataset.nameAm : this.dataset.nameEn;
+                    const price = this.dataset.price;
+
+                    lbImg.src = img;
+                    lbImg.alt = name;
+                    lbName.textContent = name;
+                    lbPrice.textContent = `Br ${price}`;
+                    lbDownload.href = img;
+                    lbDownload.download = `Glow_${name.replace(/\s+/g, '_')}.jpg`;
+
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+
+                return div;
+            }
 
             // ─── RENDER FUNCTION ───
             function renderCatalog(lang) {
@@ -865,66 +1040,35 @@
                 document.getElementById('bookHours').textContent = langData.bookHours;
                 document.getElementById('stickyBtnText').textContent = langData.stickyBtn;
 
-                // Render dynamic items
+                // Clear grids
                 const grid1 = document.getElementById('masonry1');
                 const grid2 = document.getElementById('masonry2');
                 grid1.innerHTML = '';
                 grid2.innerHTML = '';
 
+                // Setup observer before rendering
+                setupLazyObserver();
+
                 const nails = CATALOG_DATA.find(c => c.id === 'nails');
                 const lashes = CATALOG_DATA.find(c => c.id === 'lashes');
 
-                if (nails) nails.items.forEach(item => grid1.appendChild(createCard(item, lang)));
-                if (lashes) lashes.items.forEach(item => grid2.appendChild(createCard(item, lang)));
-            }
+                // Render with a small delay to let observer set up
+                requestAnimationFrame(() => {
+                    if (nails) nails.items.forEach(item => grid1.appendChild(createCard(item, lang)));
+                    if (lashes) lashes.items.forEach(item => grid2.appendChild(createCard(item, lang)));
 
-            // ─── CREATE CARD ───
-            function createCard(item, lang) {
-                const div = document.createElement('div');
-                div.className = 'item-card';
-                div.dataset.id = item.id;
-
-                div.dataset.img = item.img;
-                div.dataset.nameEn = item.name.en;
-                div.dataset.nameAm = item.name.am;
-                div.dataset.descEn = item.desc.en;
-                div.dataset.descAm = item.desc.am;
-                div.dataset.price = item.price;
-                div.dataset.tags = JSON.stringify(item.tags);
-
-                const name = item.name[lang] || item.name.en;
-                const desc = item.desc[lang] || item.desc.en;
-                const tagLabels = TAG_LABELS[lang];
-                const tagHtml = item.tags.map(t => `<span class="item-tag">${tagLabels[t] || t}</span>`).join('');
-
-                div.innerHTML = `
-                    <div class="item-img-wrap"><img src="${item.img}" alt="${name}" loading="lazy" /></div>
-                    <div class="item-body">
-                        <h3>${name}</h3>
-                        <div class="desc">${desc}</div>
-                        <div>${tagHtml}</div>
-                        <div class="price">Br ${item.price}</div>
-                    </div>
-                `;
-
-                div.addEventListener('click', function(e) {
-                    const img = this.dataset.img;
-                    const name = lang === 'am' ? this.dataset.nameAm : this.dataset.nameEn;
-                    const price = this.dataset.price;
-                    const desc = lang === 'am' ? this.dataset.descAm : this.dataset.descEn;
-
-                    lbImg.src = img;
-                    lbImg.alt = name;
-                    lbName.textContent = name;
-                    lbPrice.textContent = `Br ${price}`;
-                    lbDownload.href = img;
-                    lbDownload.download = `Glow_${name.replace(/\s+/g, '_')}.jpg`;
-
-                    lightbox.classList.add('active');
-                    document.body.style.overflow = 'hidden';
+                    // After rendering, trigger load for images already in view
+                    setTimeout(() => {
+                        document.querySelectorAll('.item-img-wrap img[data-src]').forEach(img => {
+                            const rect = img.getBoundingClientRect();
+                            if (rect.top < window.innerHeight + 300) {
+                                if (!img.src && img.dataset.src) {
+                                    img.src = img.dataset.src;
+                                }
+                            }
+                        });
+                    }, 100);
                 });
-
-                return div;
             }
 
             // ─── LIGHTBOX CONTROLS ───
@@ -956,7 +1100,30 @@
             });
 
             // ─── INIT ───
-            renderCatalog('en');
+            // Wait for DOM to be fully ready
+            if (document.readyState === 'complete') {
+                renderCatalog('en');
+            } else {
+                window.addEventListener('load', function() {
+                    renderCatalog('en');
+                });
+            }
+
+            // ─── PRELOAD FIRST FEW IMAGES (after render) ───
+            // This helps the initial view load faster
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    const firstImages = document.querySelectorAll('.item-img-wrap img[data-src]');
+                    let count = 0;
+                    for (const img of firstImages) {
+                        if (count > 6) break;
+                        if (!img.src && img.dataset.src) {
+                            img.src = img.dataset.src;
+                            count++;
+                        }
+                    }
+                }, 300);
+            });
 
         })();
     </script>
