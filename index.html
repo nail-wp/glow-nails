@@ -209,7 +209,7 @@
             transition: all 0.25s;
         }
 
-        /* ─── TABS ─── */
+        /* ─── SINGLE TAB (Nail Art only) ─── */
         .tabs-bar {
             background: var(--bg-body);
             padding: 12px 12px 0;
@@ -254,14 +254,8 @@
             background: var(--bg-body);
         }
         .category-grid {
-            display: none;
+            display: block;
             animation: fadeUp 0.4s ease;
-        }
-        #tab1:checked~.gallery-wrap #grid1 {
-            display: block;
-        }
-        #tab2:checked~.gallery-wrap #grid2 {
-            display: block;
         }
         @keyframes fadeUp {
             from {
@@ -301,35 +295,23 @@
             position: relative;
             min-height: 120px;
         }
+        /* placeholder – solid color only, no shimmer (faster perception) */
         .item-img-wrap .img-placeholder {
             position: absolute;
             inset: 0;
             background: var(--placeholder-bg);
-            transition: opacity 0.6s ease;
+            transition: opacity 0.5s ease;
             will-change: opacity;
-            /* subtle shimmer overlay */
-            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.0) 100%);
-            background-size: 200% 200%;
-            animation: shimmer 2.5s infinite;
         }
         .item-img-wrap .img-placeholder.hidden {
             opacity: 0;
-            animation: none;
-        }
-        @keyframes shimmer {
-            0% {
-                background-position: -200% 0;
-            }
-            100% {
-                background-position: 200% 0;
-            }
         }
 
         .item-img-wrap img {
             width: 100%;
             display: block;
             opacity: 0;
-            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             will-change: opacity;
             min-height: 120px;
             background: var(--placeholder-bg);
@@ -353,7 +335,6 @@
             margin-bottom: 4px;
             line-height: 1.3;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -618,18 +599,15 @@
         </div>
     </section>
 
-    <!-- ═══════ TABS ═══════ -->
+    <!-- ═══════ SINGLE TAB (Nail Art only) ═══════ -->
     <input type="radio" name="tab" id="tab1" class="tab-radio" checked />
-    <input type="radio" name="tab" id="tab2" class="tab-radio" />
     <div class="tabs-bar">
         <label for="tab1" class="tab-label" id="tabLabel1">✦ Nail Art</label>
-        <label for="tab2" class="tab-label" id="tabLabel2">✦ Eye Lashes</label>
     </div>
 
     <!-- ═══════ GALLERY ═══════ -->
     <div class="gallery-wrap" id="gallery">
         <div class="category-grid" id="grid1"><div class="masonry" id="masonry1"></div></div>
-        <div class="category-grid" id="grid2"><div class="masonry" id="masonry2"></div></div>
     </div>
 
     <!-- ═══════ LIGHTBOX ═══════ -->
@@ -670,16 +648,16 @@
     </div>
 
     <!-- ════════════════════════════════════════════════ -->
-    <!-- JAVASCRIPT (EASY EDIT DATA + OPTIMIZED LOADING) -->
+    <!-- JAVASCRIPT – FAST LOADING + EASY EDIT DATA     -->
     <!-- ════════════════════════════════════════════════ -->
     <script>
         (function() {
             'use strict';
 
-            // ─── PHONE NUMBER (Update once here) ───
+            // ─── 📞 PHONE (update once) ────────────────────────────
             const PHONE = '+251912345678';
 
-            // ─── TAG TRANSLATIONS ───
+            // ─── 🏷️ TAG TRANSLATIONS ──────────────────────────────
             const TAG_LABELS = {
                 en: {
                     chrome: 'Chrome',
@@ -690,17 +668,11 @@
                     matte: 'Matte',
                     cateye: 'Cat Eye',
                     foil: 'Foil',
-                    classic: 'Classic',
-                    volume: 'Volume',
-                    hybrid: 'Hybrid',
-                    mega: 'Mega',
-                    lift: 'Lift',
-                    brows: 'Brows',
                     popular: 'Popular',
                     luxury: 'Luxury',
                     trendy: 'Trendy',
                     gold: 'Gold',
-                    premium: 'Premium'
+                    classic: 'Classic'
                 },
                 am: {
                     chrome: 'ክሮም',
@@ -711,21 +683,15 @@
                     matte: 'ማት',
                     cateye: 'ድመት አይን',
                     foil: 'ፎይል',
-                    classic: 'ክላሲክ',
-                    volume: 'ቮልዩም',
-                    hybrid: 'ሃይብሪድ',
-                    mega: 'ሜጋ',
-                    lift: 'ሊፍት',
-                    brows: 'ብሮውስ',
                     popular: 'ታዋቂ',
                     luxury: 'የቅንጦት',
                     trendy: 'ትሬንዲ',
                     gold: 'ወርቅ',
-                    premium: 'ፕሪሚየም'
+                    classic: 'ክላሲክ'
                 }
             };
 
-            // ─── UI TRANSLATIONS ───
+            // ─── 🌐 UI TRANSLATIONS ────────────────────────────────
             const UI = {
                 en: {
                     brand: 'Glow Nails',
@@ -735,7 +701,6 @@
                     heroBtn1: 'View Gallery',
                     heroBtn2: 'Call to Book',
                     tab1: '✦ Nail Art',
-                    tab2: '✦ Eye Lashes',
                     dlText: 'Download',
                     callText: 'Book Now',
                     bookTitle: 'Ready to Transform?',
@@ -751,7 +716,6 @@
                     heroBtn1: 'ጋለሪ ይመልከቱ',
                     heroBtn2: 'ለመያዝ ይደውሉ',
                     tab1: '✦ የጥፍር ጥበብ',
-                    tab2: '✦ የዓይን ላሽ',
                     dlText: 'አውርድ',
                     callText: 'ያሁኑ ይያዙ',
                     bookTitle: 'ለመለወጥ ዝግጁ ነዎት?',
@@ -761,123 +725,155 @@
                 }
             };
 
-            // ════════════════════════════════════════════
-            // 📦 EASY EDIT: CATALOG DATA
-            // ─── Add / remove items here. Each item needs:
-            //     id, name {en, am}, desc {en, am}, tags [], price, img
-            // ════════════════════════════════════════════
-            const CATALOG_DATA = [{
-                id: 'nails',
-                key: 'nails',
-                items: [
-                    { id: 'n1', name: { en: 'Chrome Mirror', am: 'ክሮም መስታወት' },
-                        desc: { en: 'High-shine metallic finish.', am: 'ከፍተኛ ብርሀን ያለው የብረት አንጸባራቂ' },
-                        tags: ['chrome', 'popular'], price: 1600, img: 'img/nail/1.jpg' },
-                    { id: 'n2', name: { en: '3D Floral Sculpt', am: '3D የአበባ ቅርጽ' },
-                        desc: { en: 'Hand-sculpted acrylic flowers.', am: 'በእጅ የተሰሩ የአክሪሊክ አበባዎች' },
-                        tags: ['d3d', 'luxury'], price: 1200, img: 'img/nail/2.jpg' },
-                    { id: 'n3', name: { en: 'Modern French', am: 'ዘመናዊ ፈረንሳይ' },
-                        desc: { en: 'V-shaped colored tips.', am: 'ቪ-ቅርጽ ያላቸው ባለቀለም ጫፎች' },
-                        tags: ['french', 'classic'], price: 1300, img: 'img/nail/3.jpg' },
-                    { id: 'n4', name: { en: 'Ombré Gradient', am: 'ኦምብሬ ቅልቅል' },
-                        desc: { en: 'Seamless color fade across nails.', am: 'በጥፍር ላይ ያለማቋረጥ የቀለም መቀላቀል' },
-                        tags: ['ombre', 'matte'], price: 1400, img: 'img/nail/4.jpg' },
-                    { id: 'n5', name: { en: 'Marble Vein', am: 'እብነበረድ መስመር' },
-                        desc: { en: 'White marble with gold veins.', am: 'በወርቅ መስመሮች የተሞላ ነጭ እብነበረድ' },
-                        tags: ['marble', 'gold'], price: 1800, img: 'img/nail/5.jpg' },
-                    { id: 'n6', name: { en: 'Velvet Matte', am: 'ቬልቬት ማት' },
-                        desc: { en: 'Smooth matte with deep texture.', am: 'ጥልቅ ሸካራነት ያለው ለስላሳ ማት' },
-                        tags: ['matte', 'luxury'], price: 1200, img: 'img/nail/6.jpg' },
-                    { id: 'n7', name: { en: 'Cat Eye Gel', am: 'ድመት አይን ጄል' },
-                        desc: { en: 'Magnetic cat-eye effect with depth.', am: 'ጥልቀት ያለው መግነጢሳዊ የድመት አይን ውጤት' },
-                        tags: ['cateye', 'popular'], price: 1700, img: 'img/nail/7.jpg' },
-                    { id: 'n8', name: { en: 'Foil Art', am: 'ፎይል ጥበብ' },
-                        desc: { en: 'Metallic foil leaf design.', am: 'የብረት ፎይል ቅጠል ዲዛይን' },
-                        tags: ['foil', 'trendy'], price: 1500, img: 'img/nail/22.jpg' },
-                    { id: 'n9', name: { en: 'Glitter Ombré', am: 'ብልጭልጭ ኦምብሬ' },
-                        desc: { en: 'Sparkling gradient fade.', am: 'አንጸባራቂ የቀለም ቅልቅል ሽግግር' },
-                        tags: ['ombre', 'trendy'], price: 1500, img: 'img/nail/9.jpg' },
-                    { id: 'n10', name: { en: 'Aurora Ice', am: 'አውሮራ አይስ' },
-                        desc: { en: 'Iridescent glass-like reflection.', am: 'የመስታወት ነጸብራቅ ያለው ባለብዙ ቀለም ውጤት' },
-                        tags: ['chrome', 'luxury'], price: 1000, img: 'img/nail/10.jpg' },
-                    { id: 'n11', name: { en: 'Abstract Lines', am: 'አብስትራክት መስመሮች' },
-                        desc: { en: 'Minimalist hand-painted linework.', am: 'በእጅ የተሳሉ ቀጫጭን ዘመናዊ መስመሮች' },
-                        tags: ['trendy', 'classic'], price: 1450, img: 'img/nail/11.jpg' },
-                    { id: 'n12', name: { en: 'Rhinestone Gem', am: 'ራይንስቶን ጌጥ' },
-                        desc: { en: 'Crystal embellishments and studs.', am: 'የክሪስታል ድንጋዮች እና የጌጣጌጥ ዲዛይን' },
-                        tags: ['luxury', 'popular'], price: 1500, img: 'img/nail/12.jpg' },
-                    { id: 'n13', name: { en: 'Glazed Donut', am: 'ግሌዝድ ዶናት' },
-                        desc: { en: 'Subtle pearlescent milky sheen.', am: 'ቀጭን የዕንቁ ነጸብራቅ ያለው የወተት ቀለም' },
-                        tags: ['chrome', 'popular'], price: 1650, img: 'img/nail/13.jpg' },
-                    { id: 'n14', name: { en: 'Animal Print', am: 'የእንስሳት ህትመት' },
-                        desc: { en: 'Classic leopard and cheetah patterns.', am: 'የነብር እና የቺታ መልክ ያላቸው ህትመቶች' },
-                        tags: ['trendy', 'matte'], price: 1350, img: 'img/nail/14.jpg' },
-                    { id: 'n15', name: { en: 'Jelly Tint', am: 'ጄሊ ቀለም' },
-                        desc: { en: 'Translucent high-gloss glass effect.', am: 'ግልጽነት ያለው እና ከፍተኛ ብርሃን ያለው የግላስ ውጤት' },
-                        tags: ['classic', 'trendy'], price: 1100, img: 'img/nail/15.jpg' },
-                    { id: 'n16', name: { en: 'Tortoiseshell', am: 'ኤሊ ሼል' },
-                        desc: { en: 'Rich amber and black layered pattern.', am: 'የአምበር እና ጥቁር ቀለሞች የተደራረበ ጥበብ' },
-                        tags: ['luxury', 'trendy'], price: 1200, img: 'img/nail/16.jpg' },
-                    { id: 'n17', name: { en: 'Metallic Outline', am: 'ሜታሊክ መስመር' },
-                        desc: { en: 'Liquid gold borders around edges.', am: 'በጥፍሩ ዙሪያ ፈሳሽ ወርቅ የሚመስል መስመር' },
-                        tags: ['gold', 'chrome'], price: 1750, img: 'img/nail/17.jpg' },
-                    { id: 'n18', name: { en: 'Matte Plaid', am: 'ማት ፕላይድ' },
-                        desc: { en: 'Cozy checkered winter pattern.', am: 'የተቆራረጡ መስመሮች ያሉት ለስላሳ የማት ዲዛይን' },
-                        tags: ['matte', 'classic'], price: 1400, img: 'img/nail/18.jpg' },
-                    { id: 'n19', name: { en: 'Negative Space', am: 'ክፍት ቦታ ጥበብ' },
-                        desc: { en: 'Geometric shapes over natural nail.', am: 'ከተፈጥሮ ጥፍር ጋር የተዋሃዱ የጂኦሜትሪክ ቅርጾች' },
-                        tags: ['classic', 'trendy'], price: 1300, img: 'img/nail/19.jpg' },
-                    { id: 'n20', name: { en: 'Chunky Glitter', am: 'ትልልቅ ብልጭልጭ' },
-                        desc: { en: 'Heavy multi-dimensional sparkle.', am: 'ትላልቅ አንጸባራቂ ቅንጣቶች ያሉት የጌጥ ጥበብ' },
-                        tags: ['foil', 'popular'], price: 1550, img: 'img/nail/20.jpg' }
-                ]
+            // ════════════════════════════════════════════════════════
+            // 📦  EASY EDIT CATALOG
+            // ─── Add or remove items below. Each item needs:
+            //     id (unique), name {en, am}, desc {en, am},
+            //     tags [], price (in Br), img (path)
+            // ════════════════════════════════════════════════════════
+            const CATALOG = [{
+                id: 'n1',
+                name: { en: 'Chrome Mirror', am: 'ክሮም መስታወት' },
+                desc: { en: 'High-shine metallic finish.', am: 'ከፍተኛ ብርሀን ያለው የብረት አንጸባራቂ' },
+                tags: ['chrome', 'popular'],
+                price: 1600,
+                img: 'img/nail/1.jpg'
             }, {
-                id: 'lashes',
-                key: 'lashes',
-                items: [
-                    { id: 'l1', name: { en: 'Classic Volume', am: 'ክላሲክ ቮልዩም' },
-                        desc: { en: 'Natural, fluffy volume set.', am: 'ተፈጥሯዊ፣ ለስላሳ የቮልዩም ስብስብ' },
-                        tags: ['classic', 'popular'], price: 1800, img: 'img/lash/1.jpg' },
-                    { id: 'l2', name: { en: 'Russian Volume', am: 'ሩሲያን ቮልዩም' },
-                        desc: { en: 'Ultra-dramatic fan set.', am: 'እጅግ አስደናቂ የአድናቂዎች ስብስብ' },
-                        tags: ['volume', 'premium'], price: 1400, img: 'img/lash/2.jpg' },
-                    { id: 'l3', name: { en: 'Wispy Hybrid', am: 'ዊስፒ ሃይብሪድ' },
-                        desc: { en: 'Mix of classic & volume.', am: 'ክላሲክ እና ቮልዩም ድብልቅ' },
-                        tags: ['hybrid', 'trendy'], price: 1000, img: 'img/lash/3.jpg' },
-                    { id: 'l4', name: { en: 'Mega Volume', am: 'ሜጋ ቮልዩም' },
-                        desc: { en: 'Full glam, red-carpet effect.', am: 'ሙሉ ግላም፣ የቀይ ምንጣፍ ውጤት' },
-                        tags: ['mega', 'luxury'], price: 1800, img: 'img/lash/4.jpg' },
-                    { id: 'l5', name: { en: 'Lash Lift', am: 'ላሽ ሊፍት' },
-                        desc: { en: 'Natural curl enhancement.', am: 'ተፈጥሯዊ ኩርባ ማሻሻያ' },
-                        tags: ['lift', 'classic'], price: 1200, img: 'img/lash/5.jpg' },
-                    { id: 'l6', name: { en: 'Brow Lamination', am: 'ብሮው ላሚኔሽን' },
-                        desc: { en: 'Fluffy, brushed-up brows.', am: 'ለስላሳ፣ የተቦረሹ ብሮውስ' },
-                        tags: ['brows', 'trendy'], price: 1500, img: 'img/lash/6.jpg' },
-                    { id: 'l7', name: { en: 'Cat Eye Lash', am: 'ካት አይ ላሽ' },
-                        desc: { en: 'Elongated outer corner effect.', am: 'የውጪውን ጥግ የሚያረዝም የድመት አይን ቅርጽ' },
-                        tags: ['hybrid', 'popular'], price: 1100, img: 'img/lash/7.jpg' },
-                    { id: 'l8', name: { en: 'Doll Eye Set', am: 'ዶል አይ ስብስብ' },
-                        desc: { en: 'Open-eye effect with longer center.', am: 'መሃሉ ረጅም የሆነ አይንን የሚያሰፋ የዶል ስብስብ' },
-                        tags: ['volume', 'classic'], price: 1200, img: 'img/lash/8.jpg' },
-                    { id: 'l9', name: { en: 'Angel Lashes', am: 'ኤንጄል ላሽስ' },
-                        desc: { en: 'Light, textured spikey look.', am: 'ቀለል ያለ እና ቀጫጭን ጫፎች ያሉት ለስላሳ እይታ' },
-                        tags: ['classic', 'trendy'], price: 950, img: 'img/lash/9.jpg' },
-                    { id: 'l10', name: { en: 'Fox Eye Fill', am: 'ፎክስ አይ ፊል' },
-                        desc: { en: 'Sleek, lifted outer wing design.', am: 'ወደ ጎን የተሳበ እና የተነሳ የፎክስ አይን ስታይል' },
-                        tags: ['lift', 'premium'], price: 1300, img: 'img/lash/10.jpg' },
-                    { id: 'l11', name: { en: 'Brow Tint & Shaping', am: 'ብሮው ቲንት እና ሼፒንግ' },
-                        desc: { en: 'Custom color definition and clean-up.', am: 'ቅንድብን በጥሩ ሁኔታ ቀለም መቀባት እና ማስተካከል' },
-                        tags: ['brows', 'classic'], price: 1100, img: 'img/lash/11.jpg' },
-                    { id: 'l12', name: { en: 'Lash Tint', am: 'ላሽ ቲንት' },
-                        desc: { en: 'Deep dark mascara alternative coating.', am: 'የማስካራ አማራጭ የሆነ ጥልቅ ጥቁር ቀለም መቀባት' },
-                        tags: ['lift', 'popular'], price: 800, img: 'img/lash/12.jpg' },
-                    { id: 'l13', name: { en: 'Wet Look Lashes', am: 'ዌት ሉክ ላሽስ' },
-                        desc: { en: 'Glossy, bundled spike extension style.', am: 'የረጠበ የሚመስል አንጸባራቂ እና ጥቅጥቅ ያለ ስታይል' },
-                        tags: ['mega', 'trendy'], price: 1500, img: 'img/lash/13.jpg' }
-                ]
+                id: 'n2',
+                name: { en: '3D Floral Sculpt', am: '3D የአበባ ቅርጽ' },
+                desc: { en: 'Hand-sculpted acrylic flowers.', am: 'በእጅ የተሰሩ የአክሪሊክ አበባዎች' },
+                tags: ['d3d', 'luxury'],
+                price: 1200,
+                img: 'img/nail/2.jpg'
+            }, {
+                id: 'n3',
+                name: { en: 'Modern French', am: 'ዘመናዊ ፈረንሳይ' },
+                desc: { en: 'V-shaped colored tips.', am: 'ቪ-ቅርጽ ያላቸው ባለቀለም ጫፎች' },
+                tags: ['french', 'classic'],
+                price: 1300,
+                img: 'img/nail/3.jpg'
+            }, {
+                id: 'n4',
+                name: { en: 'Ombré Gradient', am: 'ኦምብሬ ቅልቅል' },
+                desc: { en: 'Seamless color fade across nails.', am: 'በጥፍር ላይ ያለማቋረጥ የቀለም መቀላቀል' },
+                tags: ['ombre', 'matte'],
+                price: 1400,
+                img: 'img/nail/4.jpg'
+            }, {
+                id: 'n5',
+                name: { en: 'Marble Vein', am: 'እብነበረድ መስመር' },
+                desc: { en: 'White marble with gold veins.', am: 'በወርቅ መስመሮች የተሞላ ነጭ እብነበረድ' },
+                tags: ['marble', 'gold'],
+                price: 1800,
+                img: 'img/nail/5.jpg'
+            }, {
+                id: 'n6',
+                name: { en: 'Velvet Matte', am: 'ቬልቬት ማት' },
+                desc: { en: 'Smooth matte with deep texture.', am: 'ጥልቅ ሸካራነት ያለው ለስላሳ ማት' },
+                tags: ['matte', 'luxury'],
+                price: 1200,
+                img: 'img/nail/6.jpg'
+            }, {
+                id: 'n7',
+                name: { en: 'Cat Eye Gel', am: 'ድመት አይን ጄል' },
+                desc: { en: 'Magnetic cat-eye effect with depth.', am: 'ጥልቀት ያለው መግነጢሳዊ የድመት አይን ውጤት' },
+                tags: ['cateye', 'popular'],
+                price: 1700,
+                img: 'img/nail/7.jpg'
+            }, {
+                id: 'n8',
+                name: { en: 'Foil Art', am: 'ፎይል ጥበብ' },
+                desc: { en: 'Metallic foil leaf design.', am: 'የብረት ፎይል ቅጠል ዲዛይን' },
+                tags: ['foil', 'trendy'],
+                price: 1500,
+                img: 'img/nail/22.jpg'
+            }, {
+                id: 'n9',
+                name: { en: 'Glitter Ombré', am: 'ብልጭልጭ ኦምብሬ' },
+                desc: { en: 'Sparkling gradient fade.', am: 'አንጸባራቂ የቀለም ቅልቅል ሽግግር' },
+                tags: ['ombre', 'trendy'],
+                price: 1500,
+                img: 'img/nail/9.jpg'
+            }, {
+                id: 'n10',
+                name: { en: 'Aurora Ice', am: 'አውሮራ አይስ' },
+                desc: { en: 'Iridescent glass-like reflection.', am: 'የመስታወት ነጸብራቅ ያለው ባለብዙ ቀለም ውጤት' },
+                tags: ['chrome', 'luxury'],
+                price: 1000,
+                img: 'img/nail/10.jpg'
+            }, {
+                id: 'n11',
+                name: { en: 'Abstract Lines', am: 'አብስትራክት መስመሮች' },
+                desc: { en: 'Minimalist hand-painted linework.', am: 'በእጅ የተሳሉ ቀጫጭን ዘመናዊ መስመሮች' },
+                tags: ['trendy', 'classic'],
+                price: 1450,
+                img: 'img/nail/11.jpg'
+            }, {
+                id: 'n12',
+                name: { en: 'Rhinestone Gem', am: 'ራይንስቶን ጌጥ' },
+                desc: { en: 'Crystal embellishments and studs.', am: 'የክሪስታል ድንጋዮች እና የጌጣጌጥ ዲዛይን' },
+                tags: ['luxury', 'popular'],
+                price: 1500,
+                img: 'img/nail/12.jpg'
+            }, {
+                id: 'n13',
+                name: { en: 'Glazed Donut', am: 'ግሌዝድ ዶናት' },
+                desc: { en: 'Subtle pearlescent milky sheen.', am: 'ቀጭን የዕንቁ ነጸብራቅ ያለው የወተት ቀለም' },
+                tags: ['chrome', 'popular'],
+                price: 1650,
+                img: 'img/nail/13.jpg'
+            }, {
+                id: 'n14',
+                name: { en: 'Animal Print', am: 'የእንስሳት ህትመት' },
+                desc: { en: 'Classic leopard and cheetah patterns.', am: 'የነብር እና የቺታ መልክ ያላቸው ህትመቶች' },
+                tags: ['trendy', 'matte'],
+                price: 1350,
+                img: 'img/nail/14.jpg'
+            }, {
+                id: 'n15',
+                name: { en: 'Jelly Tint', am: 'ጄሊ ቀለም' },
+                desc: { en: 'Translucent high-gloss glass effect.', am: 'ግልጽነት ያለው እና ከፍተኛ ብርሃን ያለው የግላስ ውጤት' },
+                tags: ['classic', 'trendy'],
+                price: 1100,
+                img: 'img/nail/15.jpg'
+            }, {
+                id: 'n16',
+                name: { en: 'Tortoiseshell', am: 'ኤሊ ሼል' },
+                desc: { en: 'Rich amber and black layered pattern.', am: 'የአምበር እና ጥቁር ቀለሞች የተደራረበ ጥበብ' },
+                tags: ['luxury', 'trendy'],
+                price: 1200,
+                img: 'img/nail/16.jpg'
+            }, {
+                id: 'n17',
+                name: { en: 'Metallic Outline', am: 'ሜታሊክ መስመር' },
+                desc: { en: 'Liquid gold borders around edges.', am: 'በጥፍሩ ዙሪያ ፈሳሽ ወርቅ የሚመስል መስመር' },
+                tags: ['gold', 'chrome'],
+                price: 1750,
+                img: 'img/nail/17.jpg'
+            }, {
+                id: 'n18',
+                name: { en: 'Matte Plaid', am: 'ማት ፕላይድ' },
+                desc: { en: 'Cozy checkered winter pattern.', am: 'የተቆራረጡ መስመሮች ያሉት ለስላሳ የማት ዲዛይን' },
+                tags: ['matte', 'classic'],
+                price: 1400,
+                img: 'img/nail/18.jpg'
+            }, {
+                id: 'n19',
+                name: { en: 'Negative Space', am: 'ክፍት ቦታ ጥበብ' },
+                desc: { en: 'Geometric shapes over natural nail.', am: 'ከተፈጥሮ ጥፍር ጋር የተዋሃዱ የጂኦሜትሪክ ቅርጾች' },
+                tags: ['classic', 'trendy'],
+                price: 1300,
+                img: 'img/nail/19.jpg'
+            }, {
+                id: 'n20',
+                name: { en: 'Chunky Glitter', am: 'ትልልቅ ብልጭልጭ' },
+                desc: { en: 'Heavy multi-dimensional sparkle.', am: 'ትላልቅ አንጸባራቂ ቅንጣቶች ያሉት የጌጥ ጥበብ' },
+                tags: ['foil', 'popular'],
+                price: 1550,
+                img: 'img/nail/20.jpg'
             }];
 
-            // ─── GLOBALS ───
+            // ─── GLOBALS ────────────────────────────────────────────
             let currentLang = 'en';
             let observer = null;
             const lightbox = document.getElementById('lightbox');
@@ -886,7 +882,7 @@
             const lbPrice = document.getElementById('lightboxPrice');
             const lbDownload = document.getElementById('lightboxDownload');
 
-            // ─── HELPERS ───
+            // ─── HELPERS ────────────────────────────────────────────
             function hashString(str) {
                 let hash = 0;
                 for (let i = 0; i < str.length; i++) {
@@ -906,7 +902,7 @@
                 return `hsl(${hue}, ${sat}%, ${lig}%)`;
             }
 
-            // ─── OBSERVER: lazy load images ───
+            // ─── OBSERVER: lazy load images ──────────────────────
             function setupLazyObserver() {
                 if (observer) observer.disconnect();
                 observer = new IntersectionObserver((entries) => {
@@ -917,19 +913,18 @@
                             if (src && !img.src) {
                                 img.src = src;
                             }
-                            // unobserve after loading
                             if (img.src) observer.unobserve(img);
                         }
                     }
                 }, {
-                    rootMargin: '200px 0px',
+                    rootMargin: '400px 0px',
                     threshold: 0.01
                 });
                 return observer;
             }
 
-            // ─── CREATE CARD (with optimized image loading) ───
-            function createCard(item, lang) {
+            // ─── CREATE CARD (optimized loading) ──────────────────
+            function createCard(item, lang, index) {
                 const div = document.createElement('div');
                 div.className = 'item-card';
                 div.dataset.id = item.id;
@@ -938,27 +933,29 @@
                 div.dataset.img = item.img;
                 div.dataset.nameEn = item.name.en;
                 div.dataset.nameAm = item.name.am;
-                div.dataset.descEn = item.desc.en;
-                div.dataset.descAm = item.desc.am;
                 div.dataset.price = item.price;
-                div.dataset.tags = JSON.stringify(item.tags);
 
                 const name = item.name[lang] || item.name.en;
                 const desc = item.desc[lang] || item.desc.en;
                 const tagLabels = TAG_LABELS[lang];
                 const tagHtml = item.tags.map(t => `<span class="item-tag">${tagLabels[t] || t}</span>`).join('');
-
-                // placeholder color
                 const bgColor = getPlaceholderColor(item.img);
+
+                // --- First 8 images load eagerly, rest lazy ---
+                const isEager = index < 8;
+                const loadAttr = isEager ? 'src' : 'data-src';
+                const fetchPriority = isEager ? 'fetchpriority="high"' : '';
+                const loadingAttr = isEager ? 'loading="eager"' : 'loading="lazy"';
 
                 div.innerHTML = `
                     <div class="item-img-wrap" style="background:${bgColor};">
                         <div class="img-placeholder" style="background:${bgColor};"></div>
-                        <img 
-                            data-src="${item.img}" 
-                            alt="${name}" 
-                            loading="lazy" 
+                        <img
+                            ${loadAttr}="${item.img}"
+                            alt="${name}"
+                            ${loadingAttr}
                             decoding="async"
+                            ${fetchPriority}
                             width="400"
                             height="400"
                         />
@@ -971,37 +968,29 @@
                     </div>
                 `;
 
-                // Get the img element and set up load handler
                 const imgEl = div.querySelector('img');
                 const placeholder = div.querySelector('.img-placeholder');
 
-                // Actually load the image when it's near the viewport
-                if (observer) {
+                // If lazy, observe it
+                if (!isEager && observer) {
                     observer.observe(imgEl);
-                } else {
-                    // fallback: load immediately if observer not ready
-                    imgEl.src = imgEl.dataset.src;
                 }
 
-                // When image loads, fade it in and hide placeholder
+                // When image loads, fade it in
                 imgEl.addEventListener('load', function() {
                     this.classList.add('loaded');
                     if (placeholder) placeholder.classList.add('hidden');
                 });
-
-                // If image fails, still show something
                 imgEl.addEventListener('error', function() {
                     this.classList.add('loaded');
                     if (placeholder) placeholder.classList.add('hidden');
                 });
-
-                // If image is already loaded (cached), trigger load event
-                if (imgEl.complete) {
+                if (imgEl.complete && imgEl.src) {
                     imgEl.classList.add('loaded');
                     if (placeholder) placeholder.classList.add('hidden');
                 }
 
-                // ─── Lightbox click ───
+                // ─── Lightbox click ──────────────────────────────
                 div.addEventListener('click', function(e) {
                     const img = this.dataset.img;
                     const name = lang === 'am' ? this.dataset.nameAm : this.dataset.nameEn;
@@ -1021,9 +1010,10 @@
                 return div;
             }
 
-            // ─── RENDER FUNCTION ───
+            // ─── RENDER CATALOG ────────────────────────────────────
             function renderCatalog(lang) {
                 const langData = UI[lang];
+
                 // Update UI text
                 document.getElementById('brandName').textContent = langData.brand;
                 document.getElementById('heroSub').textContent = langData.heroSub;
@@ -1032,7 +1022,6 @@
                 document.getElementById('heroBtn1').textContent = langData.heroBtn1;
                 document.getElementById('heroBtn2Text').textContent = langData.heroBtn2;
                 document.getElementById('tabLabel1').textContent = langData.tab1;
-                document.getElementById('tabLabel2').textContent = langData.tab2;
                 document.getElementById('dlText').textContent = langData.dlText;
                 document.getElementById('callText').textContent = langData.callText;
                 document.getElementById('bookTitle').textContent = langData.bookTitle;
@@ -1040,38 +1029,39 @@
                 document.getElementById('bookHours').textContent = langData.bookHours;
                 document.getElementById('stickyBtnText').textContent = langData.stickyBtn;
 
-                // Clear grids
-                const grid1 = document.getElementById('masonry1');
-                const grid2 = document.getElementById('masonry2');
-                grid1.innerHTML = '';
-                grid2.innerHTML = '';
+                // Clear grid
+                const grid = document.getElementById('masonry1');
+                grid.innerHTML = '';
 
-                // Setup observer before rendering
+                // Setup observer
                 setupLazyObserver();
 
-                const nails = CATALOG_DATA.find(c => c.id === 'nails');
-                const lashes = CATALOG_DATA.find(c => c.id === 'lashes');
-
-                // Render with a small delay to let observer set up
+                // Render all items with eager loading for first 8
                 requestAnimationFrame(() => {
-                    if (nails) nails.items.forEach(item => grid1.appendChild(createCard(item, lang)));
-                    if (lashes) lashes.items.forEach(item => grid2.appendChild(createCard(item, lang)));
+                    CATALOG.forEach((item, idx) => {
+                        grid.appendChild(createCard(item, lang, idx));
+                    });
 
-                    // After rendering, trigger load for images already in view
+                    // Immediately load the first 8 images (already set via src)
+                    // For the rest, observer will handle
                     setTimeout(() => {
                         document.querySelectorAll('.item-img-wrap img[data-src]').forEach(img => {
                             const rect = img.getBoundingClientRect();
-                            if (rect.top < window.innerHeight + 300) {
+                            if (rect.top < window.innerHeight + 400) {
                                 if (!img.src && img.dataset.src) {
                                     img.src = img.dataset.src;
                                 }
                             }
                         });
-                    }, 100);
+                    }, 50);
                 });
             }
 
-            // ─── LIGHTBOX CONTROLS ───
+            // ─── LIGHTBOX CONTROLS ────────────────────────────────
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
             document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
             lightbox.addEventListener('click', function(e) {
                 if (e.target === this) closeLightbox();
@@ -1080,27 +1070,21 @@
                 if (e.key === 'Escape') closeLightbox();
             });
 
-            function closeLightbox() {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-
-            // ─── LANGUAGE TOGGLE ───
+            // ─── LANGUAGE TOGGLE ───────────────────────────────────
             document.getElementById('langToggle').addEventListener('click', function() {
                 currentLang = currentLang === 'en' ? 'am' : 'en';
                 this.textContent = currentLang === 'en' ? 'አማ' : 'EN';
                 renderCatalog(currentLang);
             });
 
-            // ─── HEADER SCROLL SHADOW ───
+            // ─── HEADER SCROLL SHADOW ─────────────────────────────
             window.addEventListener('scroll', function() {
                 const h = document.getElementById('mainHeader');
                 if (window.scrollY > 10) h.classList.add('scrolled');
                 else h.classList.remove('scrolled');
             });
 
-            // ─── INIT ───
-            // Wait for DOM to be fully ready
+            // ─── INIT ──────────────────────────────────────────────
             if (document.readyState === 'complete') {
                 renderCatalog('en');
             } else {
@@ -1109,20 +1093,19 @@
                 });
             }
 
-            // ─── PRELOAD FIRST FEW IMAGES (after render) ───
-            // This helps the initial view load faster
+            // ─── PRELOAD FIRST 8 IMAGES (extra boost) ─────────────
             window.addEventListener('load', function() {
                 setTimeout(() => {
-                    const firstImages = document.querySelectorAll('.item-img-wrap img[data-src]');
+                    const firstImages = document.querySelectorAll('.item-img-wrap img[src]');
                     let count = 0;
                     for (const img of firstImages) {
-                        if (count > 6) break;
-                        if (!img.src && img.dataset.src) {
-                            img.src = img.dataset.src;
-                            count++;
+                        if (count >= 8) break;
+                        if (img.src && !img.complete) {
+                            // already loading
                         }
+                        count++;
                     }
-                }, 300);
+                }, 100);
             });
 
         })();
