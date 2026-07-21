@@ -491,6 +491,97 @@
             font-size: 12px;
         }
 
+        /* ─── FOOTER ─── */
+        .site-footer {
+            background: #1A1816;
+            color: #D6D0C8;
+            padding: 36px 20px 100px;
+            border-top: 3px solid var(--gold);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+        }
+        .footer-col p,
+        .footer-col a {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #B0A89E;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .footer-col a {
+            color: var(--gold);
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-col .amharic-name {
+            font-size: 14px;
+            color: #D6D0C8;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+        .footer-col .creator-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            color: var(--gold);
+            border: 1px solid rgba(201, 168, 124, 0.25);
+            padding: 4px 14px 4px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            transition: all 0.25s;
+            margin-top: 2px;
+        }
+        .footer-col .creator-link:hover {
+            background: var(--gold);
+            color: #1A1816;
+            border-color: var(--gold);
+        }
+        .footer-col .creator-link iconify-icon {
+            font-size: 14px;
+        }
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin: 18px 0 10px;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #7A6E66;
+            padding-top: 6px;
+        }
+        .footer-bottom a {
+            color: #7A6E66;
+            transition: color 0.2s;
+        }
+        .footer-bottom a:hover {
+            color: var(--gold);
+        }
+
         /* ─── STICKY CTA ─── */
         .sticky-cta {
             position: fixed;
@@ -545,6 +636,9 @@
             .sticky-cta .cta-btn {
                 max-width: 240px;
             }
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
         }
         @media (min-width: 768px) {
             .masonry {
@@ -557,6 +651,13 @@
             }
             .hero-content h2 {
                 font-size: 52px;
+            }
+            .footer-inner {
+                grid-template-columns: 1.2fr 1.8fr 1.2fr;
+                gap: 40px;
+            }
+            .site-footer {
+                padding: 48px 40px 100px;
             }
         }
         @media (min-width: 1024px) {
@@ -577,9 +678,9 @@
         </div>
         <div class="header-actions">
             <button class="lang-toggle" id="langToggle">አማ</button>
-            <a href="tel:+251912345678" class="header-phone">
+            <a href="tel:+251993937034" class="header-phone">
                 <iconify-icon icon="lucide:phone"></iconify-icon>
-                <span>+251 91 234 5678</span>
+                <span>0993937034</span>
             </a>
         </div>
     </header>
@@ -592,7 +693,7 @@
             <p id="heroDesc">Tap any design to view full-screen. Download it instantly or call us to book.</p>
             <div class="btn-group">
                 <a href="#gallery" class="btn-primary" id="heroBtn1">View Gallery</a>
-                <a href="tel:+251912345678" class="btn-outline" id="heroBtn2">
+                <a href="tel:+251993937034" class="btn-outline" id="heroBtn2">
                     <iconify-icon icon="lucide:phone"></iconify-icon> <span id="heroBtn2Text">Call to Book</span>
                 </a>
             </div>
@@ -624,7 +725,7 @@
                     <a id="lightboxDownload" href="#" download="Glow_Design.jpg" class="btn-download">
                         <iconify-icon icon="lucide:download"></iconify-icon> <span id="dlText">Download</span>
                     </a>
-                    <a href="tel:+251912345678" class="btn-call-lightbox">
+                    <a href="tel:+251993937034" class="btn-call-lightbox">
                         <iconify-icon icon="lucide:phone"></iconify-icon> <span id="callText">Book Now</span>
                     </a>
                 </div>
@@ -636,13 +737,64 @@
     <section class="booking-section">
         <h2 id="bookTitle">Ready to Transform?</h2>
         <p style="color: #B0A89E; margin-bottom: 4px; font-size:13px;" id="bookSub">Tap the number to call us instantly.</p>
-        <a href="tel:+251912345678" class="phone-big">📞 +251 91 234 5678</a>
-        <p class="small-note" id="bookHours">Available 9AM – 8PM · Bole Medhanealem</p>
+        <a href="tel:+251993937034" class="phone-big">📞 0993937034</a>
+        <p class="small-note" id="bookHours">Available 9AM – 8PM · Ayat Meri</p>
     </section>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <!-- Brand -->
+            <div class="footer-col">
+                <h4>Glow Nails</h4>
+                <p style="color:#B0A89E; font-size:13px; line-height:1.6; display:block; gap:0;">
+                    Premium nail art &amp; lash studio in Addis Ababa.
+                </p>
+                <p style="margin-top:8px; display:block; gap:0;">
+                    <span style="display:inline-block; background:var(--gold); width:28px; height:2px; border-radius:2px; margin-bottom:4px;"></span>
+                </p>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h4>📍 Contact</h4>
+                <p><iconify-icon icon="lucide:phone" style="color:var(--gold);"></iconify-icon> <a href="tel:+251993937034" style="color:#D6D0C8; text-decoration:none;">0993937034</a></p>
+                <p><iconify-icon icon="lucide:map-pin" style="color:var(--gold);"></iconify-icon> Ayat Meri, next to International Clinical Laboratory</p>
+                <p><iconify-icon icon="lucide:instagram" style="color:var(--gold);"></iconify-icon> <a href="https://www.instagram.com/glownails_addis" target="_blank" rel="noopener">@glownails_addis</a></p>
+            </div>
+
+            <!-- Creator -->
+            <div class="footer-col">
+                <h4>✦ Creator</h4>
+                <p style="display:block; gap:0; margin-bottom:2px;">
+                    <span style="color:#D6D0C8;">Yeabsra Getye</span> &amp;
+                    <span style="color:#D6D0C8;">Bereket Kebede</span>
+                </p>
+                <p class="amharic-name" style="display:block; gap:0; font-size:14px; color:#B0A89E; margin-bottom:6px;">
+                    የአብስራ ጌትዬ እና በረከት ከበደ
+                </p>
+                <a href="https://ethio-apex.vercel.app/" target="_blank" rel="noopener" class="creator-link">
+                    <iconify-icon icon="lucide:globe"></iconify-icon> ethio-apex.vercel.app
+                </a>
+                <p style="display:block; gap:0; margin-top:8px; font-size:11px; color:#7A6E66;">
+                    <iconify-icon icon="lucide:info" style="font-size:12px;"></iconify-icon> Need a site like this? Talk to us.
+                </p>
+            </div>
+        </div>
+
+        <hr class="footer-divider" />
+        <div class="footer-bottom">
+            <span>&copy; 2026 Glow Nails · All rights reserved.</span>
+            <span>
+                Built with <span style="color:#C9A87C;">✦</span> by
+                <a href="https://ethio-apex.vercel.app/" target="_blank" rel="noopener">Yeabsra &amp; Bereket</a>
+            </span>
+        </div>
+    </footer>
 
     <!-- ═══════ STICKY CTA ═══════ -->
     <div class="sticky-cta">
-        <a href="tel:+251912345678" class="cta-btn">
+        <a href="tel:+251993937034" class="cta-btn">
             <iconify-icon icon="lucide:phone"></iconify-icon> <span id="stickyBtnText">Book Now</span>
         </a>
     </div>
@@ -655,7 +807,7 @@
             'use strict';
 
             // ─── 📞 PHONE (update once) ────────────────────────────
-            const PHONE = '+251912345678';
+            const PHONE = '0993937034';
 
             // ─── 🏷️ TAG TRANSLATIONS ──────────────────────────────
             const TAG_LABELS = {
@@ -705,7 +857,7 @@
                     callText: 'Book Now',
                     bookTitle: 'Ready to Transform?',
                     bookSub: 'Tap the number to call us instantly.',
-                    bookHours: 'Available 9AM – 8PM · Bole Medhanealem',
+                    bookHours: 'Available 9AM – 8PM · Ayat Meri',
                     stickyBtn: 'Book Now'
                 },
                 am: {
@@ -720,7 +872,7 @@
                     callText: 'ያሁኑ ይያዙ',
                     bookTitle: 'ለመለወጥ ዝግጁ ነዎት?',
                     bookSub: 'ወዲያውኑ ለመደወል ቁጥሩን ይንኩ።',
-                    bookHours: 'ጠዋት 9 – ማታ 8 · ቦሌ መድሐኒዓለም',
+                    bookHours: 'ጠዋት 9 – ማታ 8 · አያት ምሪ',
                     stickyBtn: 'አሁን ይያዙ'
                 }
             };
@@ -948,25 +1100,25 @@
                 const loadingAttr = isEager ? 'loading="eager"' : 'loading="lazy"';
 
                 div.innerHTML = `
-                    <div class="item-img-wrap" style="background:${bgColor};">
-                        <div class="img-placeholder" style="background:${bgColor};"></div>
-                        <img
-                            ${loadAttr}="${item.img}"
-                            alt="${name}"
-                            ${loadingAttr}
-                            decoding="async"
-                            ${fetchPriority}
-                            width="400"
-                            height="400"
-                        />
-                    </div>
-                    <div class="item-body">
-                        <h3>${name}</h3>
-                        <div class="desc">${desc}</div>
-                        <div>${tagHtml}</div>
-                        <div class="price">Br ${item.price}</div>
-                    </div>
-                `;
+                        <div class="item-img-wrap" style="background:${bgColor};">
+                            <div class="img-placeholder" style="background:${bgColor};"></div>
+                            <img
+                                ${loadAttr}="${item.img}"
+                                alt="${name}"
+                                ${loadingAttr}
+                                decoding="async"
+                                ${fetchPriority}
+                                width="400"
+                                height="400"
+                            />
+                        </div>
+                        <div class="item-body">
+                            <h3>${name}</h3>
+                            <div class="desc">${desc}</div>
+                            <div>${tagHtml}</div>
+                            <div class="price">Br ${item.price}</div>
+                        </div>
+                    `;
 
                 const imgEl = div.querySelector('img');
                 const placeholder = div.querySelector('.img-placeholder');
