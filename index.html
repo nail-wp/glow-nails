@@ -609,13 +609,38 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            width: 100%;
+            flex: 1;
             justify-content: center;
             max-width: 300px;
             transition: all 0.2s;
         }
         .sticky-cta .cta-btn:active {
             transform: scale(0.96);
+        }
+
+        /* ─── NEW: MAP BUTTON IN STICKY CTA ─── */
+        .sticky-cta .cta-map-btn {
+            background: var(--gold);
+            color: #1A1816;
+            padding: 10px 12px;
+            border-radius: 40px;
+            border: 1px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 18px;
+            min-width: 44px;
+            min-height: 44px;
+            flex-shrink: 0;
+        }
+        .sticky-cta .cta-map-btn:active {
+            transform: scale(0.92);
+        }
+        .sticky-cta .cta-map-btn:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+            color: #fff;
         }
 
         /* ─── RESPONSIVE ─── */
@@ -638,6 +663,12 @@
             }
             .footer-inner {
                 grid-template-columns: 1fr 1fr;
+            }
+            .sticky-cta .cta-map-btn {
+                font-size: 20px;
+                min-width: 48px;
+                min-height: 48px;
+                padding: 10px 14px;
             }
         }
         @media (min-width: 768px) {
@@ -796,6 +827,10 @@
     <div class="sticky-cta">
         <a href="tel:+251993937034" class="cta-btn">
             <iconify-icon icon="lucide:phone"></iconify-icon> <span id="stickyBtnText">Book Now</span>
+        </a>
+        <!-- MAP ICON – opens Google Maps in a new tab -->
+        <a href="https://maps.app.goo.gl/ZMhCZENwxrSP9eQSA?g_st=ic" target="_blank" class="cta-map-btn" aria-label="Find us on Google Maps">
+            <iconify-icon icon="lucide:map-pin"></iconify-icon>
         </a>
     </div>
 
